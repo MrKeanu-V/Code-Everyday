@@ -139,12 +139,30 @@ int strtype3()
     return 0;
 }
 
+void char_array_string()
+{
+    using namespace std;
+    char charr1[20] = "jaguar";
+    const char *charr2 = "panther";
+    char *ptr;
+
+    cout << charr1 << " and " << charr2 << endl;
+    // cout << ptr << endl; // ptr is uninitialized, may print garbage, but most time it will cause undefined behavior like segmentation fault, so be careful
+    cout << "Enter a kind of feline: ";
+    cin >> charr1; // input string into charr1
+    cout << charr1 << "!\n";
+    cout << "Enter a kind of feline: ";
+    ptr = charr1; // ptr points to charr1
+    cout << ptr << "!\n";
+}
+
 int main()
 {
     // whats_char();
     // whats_char_arry();
     // overflow_char_arry();
-    strtype3();
+    // strtype3();
+    char_array_string();
 
     return 0;
 }
