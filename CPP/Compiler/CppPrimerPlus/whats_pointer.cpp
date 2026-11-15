@@ -179,6 +179,30 @@ void pointer_difference_array()
     cout << "sizeof pArr: " << sizeof(pArr) << endl;
 }
 
+void const_pointer_clarify()
+{
+    using namespace std;
+    int num = 10;
+    const int *p1 = &num; // pointer to const int, the value pointed by p1 cannot be changed through p1
+    int *const p2 = &num; // const pointer to int, the pointer p2 cannot point to another address, but the value pointed by p2 can be changed
+    const int *const p3 = &num; // const pointer to const int, the pointer p3 cannot point to another address, and the value pointed by p3 cannot be changed
+
+    cout << "num: " << num << endl;
+    cout << "*p1: " << *p1 << endl;
+    cout << "*p2: " << *p2 << endl;
+    cout << "*p3: " << *p3 << endl;
+
+    // *p1 = 20; // error: assignment of read-only location '* p1'
+    *p2 = 20; // ok
+    // *p3 = 30; // error: assignment of read-only location '* p3'
+
+    cout << "after changing values:" << endl;
+    cout << "num: " << num << endl;
+    cout << "*p1: " << *p1 << endl;
+    cout << "*p2: " << *p2 << endl;
+    cout << "*p3: " << *p3 << endl;
+}
+
 int main()
 {
     // whats_pointer();
@@ -186,6 +210,7 @@ int main()
     // hello_malloc();
     // pointer_math();
     // pointer_array();
-    pointer_difference_array();
+    // pointer_difference_array();
+    const_pointer_clarify();
     return 0;
 }

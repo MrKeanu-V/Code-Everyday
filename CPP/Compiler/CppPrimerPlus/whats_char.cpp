@@ -156,13 +156,31 @@ void char_array_string()
     cout << ptr << "!\n";
 }
 
+void cin_IO()
+{
+    // cin最底层IO实际仍是使用while + 哨兵字符的形式
+    // 并且 系统硬件的输入存在缓冲，缓冲区以换行符为结束标志，只有当用户按下回车键时，缓冲区才会被送入程序处理
+    char ch;
+    int count = 0;
+    cout << "Enter characters; enter # to quit:\n";
+    cin >> ch; // get first character
+    while (ch != '#') // test for sentinel
+    {
+        cout << ch;
+        ++count;
+        cin >> ch; // get next character
+    }
+    cout << "\nYou entered " << count << " characters.\n";
+}
+
 int main()
 {
     // whats_char();
     // whats_char_arry();
     // overflow_char_arry();
     // strtype3();
-    char_array_string();
+    // char_array_string();
+    cin_IO();
 
     return 0;
 }
